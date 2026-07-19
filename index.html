@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMA Marketing — Design studio in Malad West, Mumbai</title>
+<meta name="description" content="AMA Marketing is a design and marketing studio in Jankalyan Nagar, Malad West, Mumbai. Logos, print, websites with free or paid hosting, and social media — done in a month.">
+
+<!-- Fonts: Clash Display (display) + General Sans (body) via Fontshare -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. TOKENS & RESET
+   ============================================================ */
+:root {
+  --bg: #0E0E0E;
+  --bg-raise: #151412;      /* tiles & panels, one step off the base */
+  --ink: #F4F1EA;
+  --ink-dim: #A8A49B;       /* muted copy — 6.2:1 on bg */
+  --line: rgba(244, 241, 234, 0.14);
+  --line-faint: rgba(244, 241, 234, 0.055);
+  --accent: #FF4D00;
+
+  --display: "Clash Display", "Helvetica Neue", sans-serif;
+  --body: "General Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --header-h: 3.5rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+img, svg { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Visible focus everywhere, orange, offset off the text */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -3rem;
+  z-index: 200;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.875rem;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 0.75rem; }
+
+/* ============================================================
+   2. TEXTURE — grain overlay + exposed 12-column grid
+   ============================================================ */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gridlines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  margin-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+.gridlines span { border-left: 1px solid var(--line-faint); }
+.gridlines span:last-child { border-right: 1px solid var(--line-faint); }
+@media (max-width: 720px) {
+  .gridlines span:nth-child(n+7) { display: none; }
+  .gridlines { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* ============================================================
+   3. LAYOUT PRIMITIVES — everything sits on the same 12 cols
+   ============================================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 0;
+  padding-inline: var(--gutter);
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* ============================================================
+   4. HEADER — solid, blurred, always legible
+   ============================================================ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: var(--gutter);
+  background: rgba(14, 14, 14, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-faint);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+.site-header .wordmark { font-weight: 500; letter-spacing: 0.04em; }
+.site-header .wordmark b { color: var(--accent); font-weight: 500; }
+.site-header nav { display: flex; gap: clamp(0.9rem, 2.5vw, 2.2rem); }
+.site-header nav a { position: relative; padding-block: 0.2rem; }
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+.site-header nav a:hover::after,
+.site-header nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+@media (max-width: 680px) {
+  .site-header nav a:not(:last-child) { display: none; }
+}
+
+/* ============================================================
+   5. HERO — the name is the layout; spinning badge as the mark
+   ============================================================ */
+.hero {
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + clamp(3rem, 12vh, 8rem));
+  padding-bottom: 4rem;
+  align-content: end;
+}
+
+.hero-meta {
+  grid-column: 1 / 7;
+  margin-bottom: clamp(2rem, 6vh, 4.5rem);
+  max-width: 34ch;
+  line-height: 1.8;
+}
+
+.hero-badge {
+  grid-column: 10 / 13;
+  justify-self: end;
+  align-self: start;
+  width: clamp(110px, 14vw, 190px);
+  margin-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+.hero-badge svg { width: 100%; height: auto; }
+.hero-badge .ring { animation: spin 28s linear infinite; transform-origin: 50% 50%; }
+.hero-badge text {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  fill: var(--ink-dim);
+  text-transform: uppercase;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hero-title {
+  grid-column: 1 / -1;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(3.4rem, 12.5vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.hero-title .row { display: block; }
+/* second line hangs right, past the grid edge on purpose */
+.hero-title .row:nth-child(2) {
+  text-align: right;
+  margin-right: calc(var(--gutter) * -0.55);
+}
+.hero-title .dot { color: var(--accent); }
+
+.hero-position {
+  grid-column: 7 / 12;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  max-width: 36ch;
+}
+.hero-scroll {
+  grid-column: 1 / 4;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  align-self: end;
+}
+@media (max-width: 720px) {
+  .hero-meta { grid-column: 1 / 5; }
+  .hero-badge { grid-column: 5 / -1; }
+  .hero-position { grid-column: 1 / -1; }
+}
+
+/* ============================================================
+   6. MARQUEE — one slow ticker, paused for reduced motion
+   ============================================================ */
+.marquee {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding-block: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+.marquee-track {
+  display: flex;
+  /* the two spans are identical; padding (not gap) keeps the -50% loop seamless */
+  width: max-content;
+  animation: marquee 38s linear infinite;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+.marquee-track > span { padding-right: 3rem; }
+.marquee-track b { color: var(--accent); font-weight: 400; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ============================================================
+   7. SECTION HEADS
+   ============================================================ */
+.section { padding-block: clamp(5rem, 12vh, 9rem); }
+.section-head {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
+}
+.section-head h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   8. SERVICES — typographic rows, each with its own SVG plate
+   ============================================================ */
+.service-list { grid-column: 1 / -1; list-style: none; }
+
+.service-row {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  padding-block: clamp(1.6rem, 4vh, 2.6rem);
+}
+.service-list li:last-child .service-row { border-bottom: 1px solid var(--line); }
+
+.service-row .idx {
+  grid-column: 1 / 2;
+  align-self: start;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+.service-row h3 {
+  grid-column: 2 / 8;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.8vw, 3.2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.service-row .service-desc {
+  grid-column: 2 / 8;
+  margin-top: 0.7rem;
+  color: var(--ink-dim);
+  max-width: 46ch;
+}
+.service-row .service-items {
+  grid-column: 2 / 8;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  line-height: 2;
+}
+.service-items i { font-style: normal; color: var(--accent); padding-inline: 0.35rem; }
+
+/* the plate: a small poster in the studio palette, per service */
+.service-plate {
+  grid-column: 9 / 13;
+  justify-self: end;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.6s var(--ease);
+}
+.service-plate svg { width: 100%; height: 100%; }
+
+/* Scroll-scrubbed entrance: JS writes --p (0 entering → 1 in place)
+   per row; everything below maps off that one variable. Without JS
+   or with reduced motion, --p defaults to 1 and rows are simply visible. */
+.service-row[data-scrub] .idx,
+.service-row[data-scrub] h3,
+.service-row[data-scrub] .service-desc,
+.service-row[data-scrub] .service-items {
+  transform: translateX(calc((1 - var(--p, 1)) * -2.5rem));
+  opacity: var(--p, 1);
+}
+.service-row[data-scrub] .service-plate {
+  transform: translateX(calc((1 - var(--p, 1)) * 3rem)) rotate(calc((1 - var(--p, 1)) * 4deg));
+  opacity: var(--p, 1);
+}
+@media (hover: hover) {
+  .service-row[data-scrub]:hover .service-plate {
+    transform: translateX(calc((1 - var(--p, 1)) * 3rem)) translateY(-6px) rotate(calc((1 - var(--p, 1)) * 4deg - 1deg));
+  }
+}
+
+/* shared plate vocabulary */
+.p-stroke { fill: none; stroke: var(--ink-dim); stroke-width: 1.5; }
+.p-hair   { fill: none; stroke: var(--line); stroke-width: 1; }
+.p-ink    { fill: var(--ink); }
+.p-dim    { fill: var(--ink-dim); }
+.p-acc    { fill: var(--accent); }
+.p-acc-s  { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.p-type   { font-family: var(--display); font-weight: 600; }
+.p-mono   { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; fill: var(--ink-dim); }
+
+@media (max-width: 860px) {
+  .service-row h3,
+  .service-row .service-desc,
+  .service-row .service-items { grid-column: 2 / -1; }
+  .service-plate {
+    grid-column: 2 / -1;
+    justify-self: start;
+    margin-top: 1.4rem;
+    max-width: 260px;
+  }
+}
+
+/* ============================================================
+   9. APPROACH — one month, three short movements
+   ============================================================ */
+.approach-intro {
+  grid-column: 1 / 8;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  max-width: 44ch;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+.phase {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2rem, 5vh, 3.2rem);
+  position: relative;
+}
+/* the week line draws itself across the top as the phase scrolls in,
+   then settles to a dimmed orange — a timeline filling up the month */
+.phase[data-scrub]::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0;
+  height: 1px;
+  width: calc(var(--p, 1) * 100%);
+  background: var(--accent);
+  opacity: calc(1 - var(--p, 1) * 0.55);
+}
+.phase[data-scrub] .phase-idx { opacity: var(--p, 1); }
+.phase[data-scrub] h3 {
+  transform: translateX(calc((1 - var(--p, 1)) * -2rem));
+  opacity: var(--p, 1);
+}
+.phase[data-scrub] p {
+  transform: translateY(calc((1 - var(--p, 1)) * 1.5rem));
+  opacity: var(--p, 1);
+}
+.phase .phase-idx {
+  grid-column: 1 / 2;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+.phase h3 {
+  grid-column: 2 / 6;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.phase p {
+  grid-column: 7 / 12;
+  color: var(--ink-dim);
+  max-width: 52ch;
+}
+.phase p strong { color: var(--ink); font-weight: 500; }
+@media (max-width: 720px) {
+  .approach-intro { grid-column: 1 / -1; }
+  .phase h3 { grid-column: 2 / -1; }
+  .phase p { grid-column: 2 / -1; margin-top: 0.8rem; }
+}
+
+/* ============================================================
+   10. HOSTING — two honest columns, free vs paid
+   ============================================================ */
+.hosting { background: var(--bg-raise); border-block: 1px solid var(--line); }
+.hosting-cols {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.hosting-col { border-top: 2px solid var(--ink); padding-top: 1.4rem; }
+.hosting-col.paid { border-top-color: var(--accent); }
+.hosting-col .price {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.hosting-col .price small {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  margin-left: 0.5rem;
+}
+.hosting-col h3 { font-family: var(--mono); font-weight: 400; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 0.9rem; }
+.hosting-col p { color: var(--ink-dim); margin-top: 1rem; max-width: 40ch; }
+.hosting-col p strong { color: var(--ink); font-weight: 500; }
+.hosting-note {
+  grid-column: 1 / -1;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+}
+.hosting-note b { color: var(--accent); font-weight: 400; }
+@media (max-width: 720px) {
+  .hosting-cols { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   11. ABOUT — short, plain, no theatre
+   ============================================================ */
+.about-pull {
+  grid-column: 2 / 11;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.6vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.about-pull em { font-style: normal; color: var(--accent); }
+.about-body {
+  grid-column: 7 / 12;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  color: var(--ink-dim);
+  display: grid;
+  gap: 1.2rem;
+}
+.about-body p strong { color: var(--ink); font-weight: 500; }
+.about-facts {
+  grid-column: 2 / 6;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+  line-height: 2.1;
+  align-self: start;
+}
+.about-facts div { border-bottom: 1px solid var(--line-faint); padding-block: 0.15rem; display: flex; justify-content: space-between; gap: 1rem; }
+.about-facts dt { color: var(--ink); }
+.about-facts dd { margin: 0; text-align: right; }
+@media (max-width: 720px) {
+  .about-pull { grid-column: 1 / -1; }
+  .about-facts { grid-column: 1 / -1; }
+  .about-body { grid-column: 1 / -1; margin-top: 1.5rem; }
+}
+
+/* ============================================================
+   12. CONTACT — details set large, no form
+   ============================================================ */
+.contact { padding-bottom: clamp(3rem, 8vh, 6rem); }
+.contact .section-head { margin-bottom: clamp(1.5rem, 4vh, 3rem); }
+.contact-line {
+  grid-column: 1 / -1;
+  color: var(--ink-dim);
+  max-width: 42ch;
+  margin-bottom: clamp(2rem, 6vh, 4rem);
+}
+.contact-big {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: clamp(1rem, 3vh, 2rem);
+}
+.contact-big a {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 5.4vw, 6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.contact-big a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -0.06em;
+  width: 100%; height: 0.045em;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease);
+}
+.contact-big a:hover::after,
+.contact-big a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+.contact-details {
+  grid-column: 1 / -1;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+  line-height: 1.9;
+}
+.contact-details > div:nth-child(1) { grid-column: 1 / 5; }
+.contact-details > div:nth-child(2) { grid-column: 5 / 9; }
+.contact-details > div:nth-child(3) { grid-column: 9 / 13; }
+.contact-details dt { color: var(--ink); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; margin-bottom: 0.3rem; }
+.contact-details a:hover, .contact-details a:focus-visible { color: var(--accent); }
+@media (max-width: 720px) {
+  .contact-details > div { grid-column: 1 / -1 !important; margin-bottom: 1.2rem; }
+}
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.4rem var(--gutter) 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  position: relative;
+  z-index: 1;
+}
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--accent); }
+
+/* ============================================================
+   14. MOTION — reveals, cursor; all gated on reduced-motion
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* Hero scrub — scroll-linked split of the two title rows.
+   .scrub kills the reveal transition so the motion tracks the
+   scroll position 1:1 instead of lagging 700ms behind it. */
+.hero-title .row.scrub,
+.hero-badge.scrub { transition: none; will-change: transform, opacity; }
+
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  z-index: 300;
+  pointer-events: none;
+  translate: -50% -50%;
+  transition: width 0.25s var(--ease), height 0.25s var(--ease), opacity 0.25s;
+  mix-blend-mode: difference;
+  opacity: 0;
+}
+.cursor.on { opacity: 1; }
+.cursor.big { width: 44px; height: 44px; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  .hero-badge .ring { animation: none; }
+  .cursor { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#services">Skip to services</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="gridlines" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="wordmark" href="#top">AMA&nbsp;MARKETING<b>&reg;</b></a>
+  <nav aria-label="Site">
+    <a href="#services" data-magnet>Services</a>
+    <a href="#approach" data-magnet>Approach</a>
+    <a href="#hosting" data-magnet>Hosting</a>
+    <a href="#about" data-magnet>About</a>
+    <a href="#contact" data-magnet>Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="grid hero" aria-label="Introduction">
+    <p class="label hero-meta reveal">Design &amp; marketing studio<br>Jankalyan Nagar, Malad West, Mumbai</p>
+
+    <div class="hero-badge reveal" style="--d:200ms" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g class="ring">
+          <defs>
+            <path id="ringpath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/>
+          </defs>
+          <!-- textLength pins the text to the ring's exact circumference so the loop has no seam -->
+          <text><textPath href="#ringpath" textLength="500" lengthAdjust="spacing">Logo · Print · Web · Social · Mumbai ·&#160;</textPath></text>
+        </g>
+        <circle cx="100" cy="100" r="34" fill="none" stroke="var(--line)" stroke-width="1"/>
+        <circle cx="100" cy="100" r="7" fill="var(--accent)"/>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="row reveal" style="--d:80ms">AMA</span>
+      <span class="row reveal" style="--d:180ms">Marketing<span class="dot">.</span></span>
+    </h1>
+    <p class="label hero-scroll reveal" style="--d:340ms">Scroll ↓</p>
+    <p class="hero-position reveal" style="--d:280ms">Logos, print, websites and social media for businesses that sell real things. Designed in Malad, shipped in a month — and we host the website too, free or paid.</p>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Logo &amp; Brand <b>·</b> Print <b>·</b> Web Design <b>·</b> Hosting <b>·</b> Social Media <b>·</b>
+      Logo &amp; Brand <b>·</b> Print <b>·</b> Web Design <b>·</b> Hosting <b>·</b> Social Media <b>·</b></span>
+      <span>Logo &amp; Brand <b>·</b> Print <b>·</b> Web Design <b>·</b> Hosting <b>·</b> Social Media <b>·</b>
+      Logo &amp; Brand <b>·</b> Print <b>·</b> Web Design <b>·</b> Hosting <b>·</b> Social Media <b>·</b></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="grid section" id="services" aria-labelledby="services-title">
+    <div class="section-head reveal">
+      <h2 id="services-title">What we do</h2>
+      <p class="label">Four things, done properly</p>
+    </div>
+    <ul class="service-list">
+
+      <li>
+        <div class="service-row" data-scrub>
+          <span class="idx">01</span>
+          <h3>Logo &amp; Brand Identity</h3>
+          <p class="service-desc">A mark that works at every size — on a shop board, a bill, a WhatsApp DP. You get the files in every format, and they're yours.</p>
+          <p class="service-items">Logo design <i>·</i> colours <i>·</i> type <i>·</i> brand files</p>
+          <div class="service-plate" aria-hidden="true">
+            <svg viewBox="0 0 320 240">
+              <line x1="160" y1="0" x2="160" y2="240" class="p-hair"/>
+              <line x1="0" y1="120" x2="320" y2="120" class="p-hair"/>
+              <circle cx="160" cy="120" r="62" class="p-stroke"/>
+              <path d="M160,58 a62,62 0 0 1 62,62" class="p-acc-s" stroke-width="5"/>
+              <text x="160" y="146" text-anchor="middle" class="p-type p-ink" font-size="72">A</text>
+              <circle cx="243" cy="47" r="6" class="p-acc"/>
+              <text x="16" y="228" class="p-mono">MARK / 01</text>
+            </svg>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <div class="service-row" data-scrub>
+          <span class="idx">02</span>
+          <h3>Print Design</h3>
+          <p class="service-desc">Designed for the press, not just the screen — correct bleeds, real CMYK, and a file your printer won't call you about.</p>
+          <p class="service-items">Brochures <i>·</i> flyers <i>·</i> packaging &amp; labels <i>·</i> posters <i>·</i> catalogs <i>·</i> menus</p>
+          <div class="service-plate" aria-hidden="true">
+            <svg viewBox="0 0 320 240">
+              <rect x="60" y="52" width="120" height="160" class="p-hair" fill="none"/>
+              <rect x="80" y="36" width="120" height="160" class="p-stroke" fill="var(--bg-raise)"/>
+              <path d="M200,36 l0,24 l-24,0 z" class="p-acc"/>
+              <line x1="96" y1="76" x2="168" y2="76" class="p-stroke"/>
+              <line x1="96" y1="96" x2="184" y2="96" class="p-hair"/>
+              <line x1="96" y1="112" x2="184" y2="112" class="p-hair"/>
+              <line x1="96" y1="128" x2="160" y2="128" class="p-hair"/>
+              <rect x="96" y="152" width="40" height="28" class="p-dim"/>
+              <text x="222" y="228" class="p-mono">A5 / CMYK</text>
+            </svg>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <div class="service-row" data-scrub>
+          <span class="idx">03</span>
+          <h3>Web Design &amp; Hosting</h3>
+          <p class="service-desc">Sites that load fast on a mid-range phone on Jio, say one thing clearly, and make it easy to call you. Hosting included — free or paid, your choice.</p>
+          <p class="service-items">Design <i>·</i> build <i>·</i> free &amp; paid hosting <i>·</i> domains</p>
+          <div class="service-plate" aria-hidden="true">
+            <svg viewBox="0 0 320 240">
+              <rect x="52" y="44" width="216" height="152" class="p-stroke" fill="none"/>
+              <line x1="52" y1="70" x2="268" y2="70" class="p-stroke"/>
+              <circle cx="66" cy="57" r="3.5" class="p-dim"/>
+              <circle cx="80" cy="57" r="3.5" class="p-dim"/>
+              <circle cx="94" cy="57" r="3.5" class="p-acc"/>
+              <line x1="124" y1="70" x2="124" y2="196" class="p-hair"/>
+              <line x1="196" y1="70" x2="196" y2="196" class="p-hair"/>
+              <line x1="68" y1="96" x2="112" y2="96" class="p-stroke"/>
+              <line x1="68" y1="112" x2="104" y2="112" class="p-hair"/>
+              <rect x="68" y="132" width="36" height="16" class="p-acc"/>
+              <text x="52" y="228" class="p-mono">0.8S ON 4G</text>
+            </svg>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <div class="service-row" data-scrub>
+          <span class="idx">04</span>
+          <h3>Social Media Design &amp; Management</h3>
+          <p class="service-desc">Posts that look like your brand, on a calendar that actually gets followed. We design it, schedule it, and reply to the comments.</p>
+          <p class="service-items">Post design <i>·</i> templates <i>·</i> content calendar <i>·</i> management</p>
+          <div class="service-plate" aria-hidden="true">
+            <svg viewBox="0 0 320 240">
+              <rect x="70" y="42" width="72" height="72" class="p-stroke" fill="none"/>
+              <rect x="178" y="42" width="72" height="72" class="p-hair" fill="none"/>
+              <rect x="70" y="126" width="72" height="72" class="p-hair" fill="none"/>
+              <rect x="178" y="126" width="72" height="72" class="p-acc"/>
+              <circle cx="106" cy="78" r="18" class="p-stroke"/>
+              <circle cx="128" cy="56" r="4" class="p-dim"/>
+              <text x="214" y="170" text-anchor="middle" class="p-type" font-size="26" fill="var(--bg)">30</text>
+              <text x="70" y="228" class="p-mono">GRID / MONTH</text>
+            </svg>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="grid section" id="approach" aria-labelledby="approach-title">
+    <div class="section-head reveal">
+      <h2 id="approach-title">How it works</h2>
+      <p class="label">One month, start to live</p>
+    </div>
+
+    <p class="approach-intro reveal">Most projects take four weeks. Not because we're slow — because two of those weeks are yours: looking, reacting, changing your mind while it's still cheap to.</p>
+
+    <div class="phase" data-scrub>
+      <span class="phase-idx">W.1</span>
+      <h3>Talk</h3>
+      <p>One conversation — at your shop, on a call, over chai. You tell us what you sell and what's not working. <strong>We agree on the work and the price before anything starts.</strong> No surprises on the bill later.</p>
+    </div>
+
+    <div class="phase" data-scrub>
+      <span class="phase-idx">W.2–3</span>
+      <h3>Make</h3>
+      <p>We design and build, and you see progress every few days on WhatsApp — <strong>not one big reveal at the end.</strong> Small corrections happen as we go, while they're still easy.</p>
+    </div>
+
+    <div class="phase" data-scrub>
+      <span class="phase-idx">W.4</span>
+      <h3>Launch</h3>
+      <p>We put it live, hand over every file, password and login, and stay reachable. <strong>Everything we make is yours</strong> — nothing held hostage, no monthly fee you didn't ask for.</p>
+    </div>
+  </section>
+
+  <!-- HOSTING -->
+  <section class="grid section hosting" id="hosting" aria-labelledby="hosting-title">
+    <div class="section-head reveal">
+      <h2 id="hosting-title">Hosting, both ways</h2>
+      <p class="label">Every site needs a home</p>
+    </div>
+
+    <div class="hosting-cols">
+      <div class="hosting-col reveal">
+        <h3>Option one — Free</h3>
+        <p class="price">₹0<small>/ month</small></p>
+        <p>Your site lives on our hosting at no monthly cost. Good for a new business that needs a clean, fast page online this month — <strong>you pay for the design once, and the site just stays up.</strong></p>
+        <p>Move to paid hosting later if you outgrow it. No penalty, no lock-in.</p>
+      </div>
+      <div class="hosting-col paid reveal" style="--d:100ms">
+        <h3>Option two — Paid</h3>
+        <p class="price">Your own<small>domain &amp; server</small></p>
+        <p>Your own domain name, faster servers, and business email that matches it — <strong>yourname@yourbusiness.in instead of a Gmail.</strong> We set it all up and hand you every login.</p>
+        <p>We'll quote the exact cost upfront, in plain numbers, before you commit.</p>
+      </div>
+    </div>
+
+    <p class="hosting-note reveal"><b>Our honest advice:</b> most new businesses should start free and upgrade when the site starts earning. We'll tell you which one you actually need.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="grid section" id="about" aria-labelledby="about-title">
+    <div class="section-head reveal">
+      <h2 id="about-title">About</h2>
+      <p class="label">The studio</p>
+    </div>
+    <p class="about-pull reveal">A new studio in Malad West with old-fashioned standards: <em>pick up the phone, keep the promise, ship on time.</em></p>
+    <dl class="about-facts reveal" style="--d:100ms">
+      <div><dt>Based</dt><dd>Malad West, Mumbai</dd></div>
+      <div><dt>Services</dt><dd>Logo · print · web · social</dd></div>
+      <div><dt>Typical project</dt><dd>1 month</dd></div>
+      <div><dt>Hosting</dt><dd>Free &amp; paid</dd></div>
+      <div><dt>Reply time</dt><dd>Same working day</dd></div>
+    </dl>
+    <div class="about-body reveal" style="--d:180ms">
+      <p>AMA Marketing is a design and marketing studio in Jankalyan Nagar. We're new, and we'd rather say that plainly than pad this page with a borrowed portfolio — <strong>judge us by the first work we ship for you,</strong> not by logos of clients we've never met.</p>
+      <p>What you get from a new studio: our full attention, honest prices, and someone who answers the phone. What you don't get: account managers, jargon, or a chatbot where a phone number should be.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="grid section contact" id="contact" aria-labelledby="contact-title">
+    <div class="section-head reveal">
+      <h2 id="contact-title">Contact</h2>
+      <p class="label">No forms. Just reach out.</p>
+    </div>
+    <p class="contact-line reveal">Tell us what you sell and what's not working. Call, WhatsApp, or write — we reply the same working day.</p>
+
+    <div class="contact-big reveal" style="--d:120ms">
+      <a href="tel:+918454932532">+91 84549 32532</a>
+      <a href="mailto:amamarketingmumbai@gmail.com">amamarketingmumbai<wbr>@gmail.com</a>
+    </div>
+
+    <dl class="contact-details reveal" style="--d:200ms">
+      <div>
+        <dt>Visit</dt>
+        <dd>Jankalyan Nagar,<br>Malad West, Mumbai</dd>
+      </div>
+      <div>
+        <dt>Call / WhatsApp</dt>
+        <dd><a href="tel:+918454932532">+91 84549 32532</a></dd>
+      </div>
+      <div>
+        <dt>Write</dt>
+        <dd><a href="mailto:amamarketingmumbai@gmail.com">amamarketingmumbai@gmail.com</a></dd>
+      </div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 AMA Marketing, Mumbai</p>
+  <p><a href="tel:+918454932532">+91 84549 32532</a></p>
+  <p>No cookies, no trackers. Set in Clash Display &amp; General Sans.</p>
+</footer>
+
+<script>
+/* Motion is additive: without JS (or with reduced motion) everything
+   is simply visible. */
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Scroll reveals — stagger comes from each element's --d delay */
+  var items = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  if (reduced) return;
+
+  /* Cursor dot — grows over anything clickable */
+  var cursor = document.querySelector(".cursor");
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (cursor && fine) {
+    var cx = 0, cy = 0, x = 0, y = 0, shown = false;
+    document.addEventListener("mousemove", function (e) {
+      cx = e.clientX; cy = e.clientY;
+      if (!shown) { cursor.classList.add("on"); shown = true; }
+    });
+    (function loop() {
+      x += (cx - x) * 0.22; y += (cy - y) * 0.22;
+      cursor.style.transform = "translate(" + x + "px," + y + "px)";
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll("a, button").forEach(function (el) {
+      el.addEventListener("mouseenter", function () { cursor.classList.add("big"); });
+      el.addEventListener("mouseleave", function () { cursor.classList.remove("big"); });
+    });
+  }
+
+  /* Hero scrub — the title splits apart as you scroll off the top:
+     "AMA" exits left, "MARKETING." exits right, badge drifts and turns.
+     Fully scroll-linked, so it reverses when you scroll back up. */
+  var hero = document.querySelector(".hero");
+  var rows = document.querySelectorAll(".hero-title .row");
+  var badge = document.querySelector(".hero-badge");
+  if (hero && rows.length === 2) {
+    var ticking = false;
+    var scrub = function () {
+      ticking = false;
+      var range = hero.offsetHeight * 0.75;
+      var p = Math.min(Math.max(window.scrollY / range, 0), 1);
+      var e = 1 - (1 - p) * (1 - p);            /* ease-out quad */
+      var dx = e * window.innerWidth * 0.16;
+      var op = Math.max(1 - e * 1.15, 0);
+      rows[0].style.transform = "translateX(" + (-dx) + "px)";
+      rows[1].style.transform = "translateX(" + dx + "px)";
+      rows[0].style.opacity = op;
+      rows[1].style.opacity = op;
+      if (badge) {
+        badge.style.transform = "translateY(" + (e * 70) + "px) rotate(" + (e * 40) + "deg)";
+        badge.style.opacity = op;
+      }
+    };
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 4) {
+        rows.forEach(function (r) { r.classList.add("scrub"); });
+        if (badge) badge.classList.add("scrub");
+      }
+      if (!ticking) { ticking = true; requestAnimationFrame(scrub); }
+    }, { passive: true });
+  }
+
+  /* Section scrub — service rows and approach phases write their own
+     entrance progress (--p, 0→1) from scroll position; the CSS maps it
+     to slides, fades and the week timeline line. Reversible, 1:1. */
+  var scrubEls = [].slice.call(document.querySelectorAll("[data-scrub]"));
+  if (scrubEls.length) {
+    var scrubTick = false;
+    var updateScrubs = function () {
+      scrubTick = false;
+      var vh = window.innerHeight;
+      scrubEls.forEach(function (el) {
+        var top = el.getBoundingClientRect().top;
+        var p = Math.min(Math.max((vh - top) / (vh * 0.5), 0), 1);
+        var e = 1 - (1 - p) * (1 - p);          /* ease-out quad */
+        el.style.setProperty("--p", e.toFixed(4));
+      });
+    };
+    window.addEventListener("scroll", function () {
+      if (!scrubTick) { scrubTick = true; requestAnimationFrame(updateScrubs); }
+    }, { passive: true });
+    window.addEventListener("resize", updateScrubs);
+    updateScrubs();
+  }
+
+  /* Magnetic nav links — small pull toward the pointer */
+  if (fine) {
+    document.querySelectorAll("[data-magnet]").forEach(function (el) {
+      el.style.display = "inline-block";
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = "translate(" + dx * 0.25 + "px," + dy * 0.35 + "px)";
+      });
+      el.addEventListener("mouseleave", function () {
+        el.style.transition = "transform 0.5s cubic-bezier(0.22,1,0.36,1)";
+        el.style.transform = "";
+        setTimeout(function () { el.style.transition = ""; }, 500);
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
